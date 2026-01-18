@@ -16,6 +16,9 @@ module.exports = {
         radial1: COLORS.radial1,
         radial2: COLORS.radial2,
       },
+      fontFamily: {
+        ozel: ["NovaSquare-Regular"],
+      },
     },
   },
   plugins: [],
