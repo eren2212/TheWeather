@@ -1,47 +1,55 @@
-import { Tabs } from "expo-router";
+import { DynamicColorIOS } from "react-native";
+import {
+  NativeTabs,
+  Icon,
+  Label,
+  VectorIcon,
+} from "expo-router/unstable-native-tabs";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
-import Feather from "@expo/vector-icons/Feather";
-import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
 
 export default function TabLayout() {
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarShowLabel: false,
-        tabBarActiveTintColor: "black",
+    <NativeTabs
+      labelStyle={{
+        // For the text color
+        color: DynamicColorIOS({
+          dark: "white",
+          light: "black",
+        }),
       }}
+      tintColor={DynamicColorIOS({
+        dark: "white",
+        light: "black",
+      })}
     >
-      <Tabs.Screen
-        name="index"
-        options={{
-          tabBarShowLabel: false,
-          tabBarIcon: ({ color }) => (
-            <MaterialCommunityIcons
+      <NativeTabs.Trigger name="index">
+        <Label hidden />
+
+        <Icon
+          src={
+            <VectorIcon
+              family={MaterialCommunityIcons}
               name="map-marker-radius-outline"
-              size={24}
-              color={color}
             />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="add"
-        options={{
-          tabBarShowLabel: false,
-          tabBarIcon: ({ color }) => (
-            <Feather name="plus-circle" size={24} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="list"
-        options={{
-          tabBarIcon: ({ color }) => (
-            <FontAwesome6 name="list-ul" size={24} color={color} />
-          ),
-        }}
-      />
-    </Tabs>
+          }
+        />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="add">
+        <Label hidden />
+
+        <Icon
+          sf={{ default: "plus.circle", selected: "plus.circle.fill" }}
+          drawable="custom_add_drawable"
+        />
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="list">
+        <Label hidden />
+        <Icon
+          sf={{ default: "list.bullet", selected: "list.bullet" }}
+          drawable="custom_list_drawable"
+        />
+      </NativeTabs.Trigger>
+    </NativeTabs>
   );
 }
