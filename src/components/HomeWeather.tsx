@@ -3,6 +3,7 @@ import { View } from "react-native";
 import React, { useEffect, useState } from "react";
 import { getPlaceNameFromCoords } from "../services/reverseGeocode";
 import { weatherInterpreters } from "@/types/WeatherTypes";
+import LottieView from "lottie-react-native";
 
 export const HomeWeather = ({ weatherData }: any) => {
   const [placeName, setPlaceName] = useState<string | null>(null);
@@ -27,7 +28,16 @@ export const HomeWeather = ({ weatherData }: any) => {
   }, [weatherData?.latitude, weatherData?.longitude]);
 
   if (!weatherData || !weatherData.current) {
-    return <AppText>Yükleniyor...</AppText>;
+    return (
+      <View className="flex flex-col items-center gap-3 absolute top-20 left-0 right-0">
+        <LottieView
+          source={require("../../assets/animations/loading.json")}
+          autoPlay
+          loop
+          style={{ width: 200, height: 200 }}
+        />
+      </View>
+    );
   }
 
   const code = weatherData.current.weatherCode;
@@ -43,7 +53,7 @@ export const HomeWeather = ({ weatherData }: any) => {
   }
 
   return (
-    <View className="flex flex-col items-center gap-3 mb-16">
+    <View className="flex flex-col items-center gap-3 absolute top-20 left-0 right-0">
       <AppText className="text-4xl">{placeName}</AppText>
       <AppText className="text-6xl">
         {weatherData.current.temperature.toFixed(0)}°
