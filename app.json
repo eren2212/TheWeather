@@ -14,15 +14,30 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.eren1247.theweather",
+      "infoPlist": {
+        "UIBackgroundModes": ["location", "fetch"],
+        "NSLocationWhenInUseUsageDescription": "Sana anlık hava durumu bilgisi verebilmek için konumuna ihtiyacımız var.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Arka planda hava durumu değiştiğinde bildirim gönderebilmek için konum izni gerekli.",
+        "NSLocationAlwaysUsageDescription": "Sürekli güncel hava durumu için konumunu takip etmemiz gerekiyor."
+      }
     },
     "android": {
+      "package": "com.eren1247.theweather",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_LOCATION"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -34,9 +49,22 @@
       [
         "expo-location",
         {
-          "locationAlwaysAndWhenInUsePermission": "TheWeather uygulamasının konumunu kullanmasına izin ver."
+          "locationAlwaysAndWhenInUsePermission": "Hava durumu bildirimleri için konumuna ihtiyacımız var.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
         }
       ]
-    ]
+    ],
+    "extra": {
+      "name": "TheWeather",
+      "slug": "TheWeather",
+      "version": "1.0.0",
+      "projectId": "fd280a0f-5236-4fcb-af5a-d4e67c18eb64",
+      "router": {},
+      "eas": {
+        "projectId": "fd280a0f-5236-4fcb-af5a-d4e67c18eb64"
+      }
+    },
+    "owner": "eren1247"
   }
 }
