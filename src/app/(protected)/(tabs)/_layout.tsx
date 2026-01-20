@@ -1,4 +1,4 @@
-import { DynamicColorIOS } from "react-native";
+import { useColorScheme } from "react-native";
 import {
   NativeTabs,
   Icon,
@@ -8,23 +8,19 @@ import {
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 
 export default function TabLayout() {
+  const scheme = useColorScheme(); // "dark" | "light" | null
+
+  const tabColor = scheme === "dark" ? "white" : "black";
+
   return (
     <NativeTabs
       labelStyle={{
-        // For the text color
-        color: DynamicColorIOS({
-          dark: "white",
-          light: "black",
-        }),
+        color: tabColor,
       }}
-      tintColor={DynamicColorIOS({
-        dark: "white",
-        light: "black",
-      })}
+      tintColor={tabColor}
     >
       <NativeTabs.Trigger name="index">
         <Label hidden />
-
         <Icon
           src={
             <VectorIcon
@@ -34,9 +30,9 @@ export default function TabLayout() {
           }
         />
       </NativeTabs.Trigger>
+
       <NativeTabs.Trigger name="add">
         <Label hidden />
-
         <Icon
           sf={{ default: "plus.circle", selected: "plus.circle.fill" }}
           drawable="custom_add_drawable"

@@ -5,7 +5,6 @@ import {
   FlatList,
   TouchableOpacity,
 } from "react-native";
-import { useLocationStore } from "@/store/locationStore";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
 import { getWeatherData } from "@/services/api";
@@ -14,11 +13,25 @@ import HourWeather from "@/components/HourWeather";
 import WeeklyWeather from "@/components/WeeklyWeather";
 import { getRemainingHoursOfToday } from "@/utils/utils";
 import { BlurView } from "expo-blur";
+import { getUserLocation } from "@/services/locationService";
 
 export default function Index() {
-  const { latitude, longitude } = useLocationStore();
+  const [latitude, setLatitude] = useState<number | null>(null);
+  const [longitude, setLongitude] = useState<number | null>(null);
   const [weatherData, setWeatherData] = useState<any>(null);
   const [activeTab, setActiveTab] = useState<"hourly" | "weekly">("hourly");
+
+  // Get user's current GPS location on mount
+  useEffect(() => {
+    getUserLocation()
+      .then((coords) => {
+        setLatitude(coords.latitude);
+        setLongitude(coords.longitude);
+      })
+      .catch((error) => {
+        console.error("Error getting location:", error);
+      });
+  }, []);
 
   useEffect(() => {
     if (latitude && longitude) {
